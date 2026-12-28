@@ -1,0 +1,46 @@
+# Пример конфигурации. Секреты подставляются из переменных окружения.
+sources:
+  - name: "api-football"
+    type: "api"
+    enabled: true
+    url_template: "https://v3.football.api-sports.io/fixtures?date={date}"
+    date_format: "%Y-%m-%d"
+    headers:
+      x-rapidapi-key: "${API_FOOTBALL_KEY}"
+    params: {}
+    timeout: 10
+    retries: 3
+    parser: "api_football"
+
+  - name: "football-data"
+    type: "api"
+    enabled: true
+    url_template: "https://api.football-data.org/v4/matches"
+    date_format: "%Y-%m-%d"
+    headers:
+      X-Auth-Token: "${FOOTBALL_DATA_KEY}"
+    params:
+      dateFrom: "{date}"
+      dateTo: "{date}"
+    timeout: 10
+    retries: 3
+    parser: "football_data"
+
+  - name: "generic_html_source"
+    type: "html"
+    enabled: true
+    url_template: "https://example-sports-site.com/results/{date}"
+    date_format: "%Y-%m-%d"
+    headers:
+      User-Agent: "SportStatsBot/1.0"
+    timeout: 10
+    retries: 2
+    parser: "generic_html"
+    # Селекторы для generic_html парсера
+    selectors:
+      match_row: ".match-item"
+      home_team: ".home-team-name"
+      away_team: ".away-team-name"
+      home_score: ".score-home"
+      away_score: ".score-away"
+      league: ".league-name"
