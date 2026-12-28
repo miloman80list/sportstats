@@ -3,12 +3,14 @@ from .base import BaseParser
 from .api_football import APIFootballParser
 from .football_data import FootballDataParser
 from .generic_html import GenericHTMLParser
+from .local_stats_parser import LocalStatsParser
 
 class ParserRegistry:
     _parsers: Dict[str, Type[BaseParser]] = {
         "api_football": APIFootballParser,
         "football_data": FootballDataParser,
         "generic_html": GenericHTMLParser,
+        "local_stats": LocalStatsParser,
     }
 
     @classmethod

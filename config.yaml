@@ -1,0 +1,8 @@
+# Пример конфигурации. Секреты подставляются из переменных окружения.
+sources:
+     - name: "local-files"
+       type: "local"
+       enabled: true
+       url_template: "data/{date}.html"
+       date_format: "%Y-%m-%d"
+       parser: "local_stats"

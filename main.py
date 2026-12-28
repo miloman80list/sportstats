@@ -6,6 +6,7 @@ from config import load_config
 from storage import save_to_csv
 from sources.api_source import APISource
 from sources.html_source import HTMLSource
+from sources.local_source import LocalHTMLSource
 
 def setup_logging(verbose: bool):
     level = logging.DEBUG if verbose else logging.INFO
@@ -43,6 +44,8 @@ def main():
             source = APISource(source_cfg)
         elif source_cfg.type == "html":
             source = HTMLSource(source_cfg)
+        elif source_cfg.type == "local":
+            source = LocalHTMLSource(source_cfg)
         
         if source:
             try:
