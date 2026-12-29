@@ -4,6 +4,7 @@ import logging
 from cli import parse_args
 from config import load_config
 from storage import save_to_csv
+from generator import generate_results_html
 from sources.api_source import APISource
 from sources.html_source import HTMLSource
 from sources.local_source import LocalHTMLSource
@@ -21,6 +22,11 @@ def main():
     setup_logging(args.verbose)
     logger = logging.getLogger("main")
 
+    if args.generate_html and not (args.date or args.config or args.output):
+        logger.info("Generating results.html...")
+        generate_results_html()
+        return
+
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
     config_path = args.config or os.path.join(script_dir, "config.yaml")
@@ -30,13 +36,16 @@ def main():
         logger.error(f"Configuration error: {e}")
         sys.exit(1)
 
-    output_path = args.output or os.path.join(script_dir, f"stats_{target_date}.csv")
+    output_path = args.output or os.path.join(script_dir, "stats", f"stats_{target_date}.csv")
 
     all_matches = []
     for source_cfg in app_config.sources:
         if not source_cfg.enabled:
             continue
         
+        if args.source and source_cfg.name != args.source:
+            continue
+            
         logger.info(f"Trying source: {source_cfg.name}...")
         
         source = None
@@ -58,7 +67,10 @@ def main():
                 logger.error(f"Unexpected error with source {source_cfg.name}: {e}")
 
     if not all_matches:
-        logger.error("All sources failed or returned no data.")
+        if args.source:
+            logger.error(f"Source {args.source} failed to provide any data.")
+        else:
+            logger.error("All sources failed or returned no data.")
         sys.exit(1)
 
     try:
@@ -66,6 +78,10 @@ def main():
     except Exception as e:
         logger.error(f"Critical error saving data: {e}")
         sys.exit(1)
+
+    if args.generate_html:
+        logger.info("Generating results.html...")
+        generate_results_html()
 
 if __name__ == "__main__":
     main()

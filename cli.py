@@ -7,6 +7,8 @@ def parse_args():
     parser.add_argument("--date", type=str, help="Date in YYYY-MM-DD format")
     parser.add_argument("--config", type=str, help="Path to config.yaml")
     parser.add_argument("--output", type=str, help="Path to output CSV file")
+    parser.add_argument("--source", type=str, help="Specific source to use for updating")
+    parser.add_argument("--generate-html", action="store_true", help="Generate results.html from collected stats")
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable verbose logging")
     parser.add_argument("--no-details", action="store_true", help="Skip detailed stats requests")
     

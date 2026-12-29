@@ -29,5 +29,5 @@ class HTMLSource(BaseSource):
             return parser.parse((response.text, self.config), date, self.config.name, no_details)
             
         except Exception as e:
-            logger.warning(f"Source {self.config.name} failed: {e}")
+            logger.exception(f"Source {self.config.name} failed during fetch/parse: {e}")
             return []

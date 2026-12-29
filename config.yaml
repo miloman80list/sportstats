@@ -1,8 +1,20 @@
 # Пример конфигурации. Секреты подставляются из переменных окружения.
 sources:
-     - name: "local-files"
+     - name: "local-olimp"
        type: "local"
        enabled: true
-       url_template: "data/{date}.html"
+       url_template: "olimp/{date}.html"
        date_format: "%Y-%m-%d"
        parser: "local_stats"
+     - name: "local-fonbet"
+       type: "local"
+       enabled: true
+       url_template: "fonbet/{date}.html"         
+       date_format: "%Y-%m-%d"
+       parser: "fonbet"
+     - name: "local-zenitbet"
+       type: "local"
+       enabled: true
+       url_template: "zenitbet/{date}.html"
+       date_format: "%Y-%m-%d"
+       parser: "zenitbet"

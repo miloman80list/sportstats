@@ -4,6 +4,8 @@ from .api_football import APIFootballParser
 from .football_data import FootballDataParser
 from .generic_html import GenericHTMLParser
 from .local_stats_parser import LocalStatsParser
+from .fonbet_parser import FonbetParser
+from .zenitbet_parser import ZenitbetParser
 
 class ParserRegistry:
     _parsers: Dict[str, Type[BaseParser]] = {
@@ -11,6 +13,8 @@ class ParserRegistry:
         "football_data": FootballDataParser,
         "generic_html": GenericHTMLParser,
         "local_stats": LocalStatsParser,
+        "fonbet": FonbetParser,
+        "zenitbet": ZenitbetParser,
     }
 
     @classmethod
